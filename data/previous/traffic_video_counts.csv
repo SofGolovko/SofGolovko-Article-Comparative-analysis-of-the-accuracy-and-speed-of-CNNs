@@ -1,0 +1,10 @@
+﻿Model,Weights,Video,Lighting,Confidence,Image size,Bus,Car,Motorcycle,Truck,IN,OUT,Total,Frames,Processing seconds,FPS,Counting line
+Fine-tuned YOLO11n,C:\Users\Степан\Vehicle_stat\runs\detect\runs\vehicle_detection\baseline_yolo11n-2\weights\best.pt,Video_1,Day,0.25,640,2,36,0,2,22,18,40,1418,35.923839799987036,39.47239515305131,"[(50, 450), (1850, 450)]"
+Fine-tuned YOLO11n,C:\Users\Степан\Vehicle_stat\runs\detect\runs\vehicle_detection\baseline_yolo11n-2\weights\best.pt,Video_2,Day,0.25,640,0,35,1,4,15,25,40,859,23.689415800006827,36.26091952844833,"[(50, 400), (1850, 400)]"
+Fine-tuned YOLO11n,C:\Users\Степан\Vehicle_stat\runs\detect\runs\vehicle_detection\baseline_yolo11n-2\weights\best.pt,Video_3,Night,0.25,640,0,11,0,0,11,0,11,514,36.06327179999789,14.252727895865235,"[(750, 1900), (3000, 1350)]"
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov8n\weights\best.pt,Video_1,Day,0.25,640,2,33,0,2,22,15,37,1418,33.84599059999164,41.89565661583415,"[(50, 450), (1850, 450)]"
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov8n\weights\best.pt,Video_2,Day,0.25,640,0,16,0,7,7,16,23,859,21.323797200006084,40.28363203528098,"[(50, 400), (1850, 400)]"
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov8n\weights\best.pt,Video_3,Night,0.25,640,0,11,0,0,10,1,11,514,29.604340300007607,17.362318997524426,"[(750, 1900), (3000, 1350)]"
+YOLOv10n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov10n\weights\best.pt,Video_1,Day,0.25,640,3,34,0,4,25,16,41,1418,35.09712170000421,40.40217349218782,"[(50, 450), (1850, 450)]"
+YOLOv10n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov10n\weights\best.pt,Video_2,Day,0.25,640,1,26,1,0,11,17,28,859,22.423300599999493,38.308365718471414,"[(50, 400), (1850, 400)]"
+YOLOv10n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov10n\weights\best.pt,Video_3,Night,0.25,640,0,13,0,1,14,0,14,514,30.43018620001385,16.89112240791238,"[(750, 1900), (3000, 1350)]"

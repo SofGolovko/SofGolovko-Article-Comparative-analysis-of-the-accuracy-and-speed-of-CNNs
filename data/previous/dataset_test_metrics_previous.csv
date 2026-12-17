@@ -1,0 +1,5 @@
+﻿Model,Weights,Dataset split,Image size,metrics/precision(B),metrics/recall(B),metrics/mAP50(B),metrics/mAP50-95(B),fitness,Test source
+YOLO11n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261215_135520\yolo11n\weights\best.pt,test,640,0.8367655637896741,1.0,0.995,0.796,0.796,Own morning
+YOLO11n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261215_135520\yolo11n\weights\best.pt,test,640,0.8948594595987062,0.8657174173110456,0.9181513418360202,0.7258182541243127,0.7258182541243127,External Roboflow
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261215_135520\yolov8n\weights\best.pt,test,640,0.08333333333333333,1.0,0.33166666666666667,0.2321666666666667,0.2321666666666667,Own morning
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261215_135520\yolov8n\weights\best.pt,test,640,0.899482540920164,0.8452595774964695,0.9140081915999945,0.7209695309676712,0.7209695309676712,External Roboflow

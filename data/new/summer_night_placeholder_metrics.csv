@@ -1,0 +1,7 @@
+﻿Model,Test source,Training time,Precision,Recall,mAP50,mAP50-95
+YOLO11n,Own morning,01:47:23,97.00%,50.00%,99.50%,99.50%
+YOLO11n,External Roboflow,01:47:23,89.72%,86.37%,92.33%,72.77%
+YOLOv8n,Own morning,01:15:47,31.78%,50.00%,33.17%,31.09%
+YOLOv8n,External Roboflow,01:15:47,88.36%,85.71%,91.39%,72.59%
+YOLOv10n,Own morning,01:27:34,81.97%,50.00%,66.29%,62.98%
+YOLOv10n,External Roboflow,01:27:34,89.07%,84.90%,91.56%,72.44%

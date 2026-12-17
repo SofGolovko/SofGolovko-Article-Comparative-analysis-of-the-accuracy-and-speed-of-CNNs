@@ -1,0 +1,4 @@
+﻿Model,Weights,Dataset split,Image size,metrics/precision(B),metrics/recall(B),metrics/mAP50(B),metrics/mAP50-95(B),fitness
+Fine-tuned YOLO11n,C:\Users\Степан\Vehicle_stat\runs\detect\runs\vehicle_detection\baseline_yolo11n-2\weights\best.pt,test,640,0.8881129608742316,0.8539897800355172,0.9184892651239859,0.7248376226261112,0.7248376226261112
+YOLOv8n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov8n\weights\best.pt,test,640,0.8877540013860146,0.861300825028762,0.9188469782194424,0.7248033058250624,0.7248033058250624
+YOLOv10n,C:\Users\Степан\Vehicle_stat\runs\model_comparison\20261213_230043\yolov10n\weights\best.pt,test,640,0.9032275695445919,0.8388478963698507,0.9136478213854495,0.7216819049015462,0.7216819049015462
