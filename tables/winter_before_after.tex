@@ -1,0 +1,17 @@
+\begin{table}[H]
+\caption{Изменение mAP50 при дополнительном обучении}\label{tab:before_after}
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Зима — день} & \multicolumn{3}{c}{Зима — ночь}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Модель & До, \% & После, \% & $\Delta$ & До, \% & После, \% & $\Delta$\\\midrule
+YOLO11n & 96,29 & 97,73 & +1,44 & 96,76 & 92,99 & $-$3,77\\
+YOLOv8n & 46,37 & 97,76 & +51,39 & 96,10 & 72,47 & $-$23,63\\
+YOLOv10n & 59,75 & 98,32 & +38,57 & 97,87 & 73,52 & $-$24,35\\
+YOLO11m & 51,32 & 56,33 & +5,01 & 71,35 & 71,11 & $-$0,24\\
+YOLOv8m & 96,09 & 97,21 & +1,12 & 95,02 & 91,44 & $-$3,58\\
+YOLOv10m & 70,58 & 97,36 & +26,78 & 95,85 & 74,18 & $-$21,67\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize $\Delta$ --- изменение mAP50 в процентных пунктах.
+\end{table}

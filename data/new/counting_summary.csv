@@ -1,0 +1,7 @@
+Model,Video_1,Video_2,Video_3,Video_4_before,Video_4_after_day,Video_4_after_night,Video_5_before,Video_5_after_day,Video_5_after_night
+YOLO11n,38,38,11,118,197,118,2,10,0
+YOLOv8n,42,44,14,119,230,176,6,20,20
+YOLOv10n,33,28,15,108,206,177,4,9,22
+YOLO11m,39,34,14,88,177,169,0,18,18
+YOLOv8m,44,29,14,101,195,109,0,10,0
+YOLOv10m,32,26,12,134,231,167,2,21,21
