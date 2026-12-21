@@ -1,0 +1,17 @@
+\begin{table}[H]
+\caption{Изменение mAP50 при обучении на летних и ночных данных}\label{tab:summer_before_after}
+\centering\footnotesize\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Лето — день} & \multicolumn{3}{c}{Лето — ночь}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Модель & До, \% & После, \% & $\Delta$ & До, \% & После, \% & $\Delta$\\\midrule
+YOLO11n & 39,42 & 92,22 & +52,79 & 2,26 & 48,36 & +46,10\\
+YOLOv8n & 36,42 & 91,43 & +55,01 & 3,58 & 48,34 & +44,76\\
+YOLOv10n & 37,95 & 91,56 & +53,62 & 3,74 & 46,70 & +42,96\\
+YOLO11m & 49,73 & 93,90 & +44,17 & 4,08 & 56,56 & +52,47\\
+YOLOv8m & 49,79 & 92,91 & +43,12 & 3,38 & 56,00 & +52,62\\
+YOLOv10m & 50,28 & 93,28 & +42,99 & 3,71 & 55,25 & +51,55\\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize $\Delta$ --- изменение mAP50 в процентных пунктах, рассчитанное до округления.
+\end{table}
