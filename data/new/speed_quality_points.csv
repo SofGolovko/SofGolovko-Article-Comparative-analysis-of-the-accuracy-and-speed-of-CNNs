@@ -11,9 +11,9 @@ winter_day,YOLOv10n,58.52,81.14
 winter_day,YOLO11m,44.67,38.99
 winter_day,YOLOv8m,38.68,85.24
 winter_day,YOLOv10m,45.98,87.89
-winter_night,YOLO11n,30.06,79.8
-winter_night,YOLOv8n,31.42,65.13
-winter_night,YOLOv10n,40.81,66.02
-winter_night,YOLO11m,36.12,68.35
-winter_night,YOLOv8m,36.77,84.95
-winter_night,YOLOv10m,35.66,67.72
+winter_night,YOLO11n,38.93,49.77
+winter_night,YOLOv8n,43.828,48.97
+winter_night,YOLOv10n,42.548,47.08
+winter_night,YOLO11m,36.38,46.48
+winter_night,YOLOv8m,37.548,51.4
+winter_night,YOLOv10m,38.287,45.81

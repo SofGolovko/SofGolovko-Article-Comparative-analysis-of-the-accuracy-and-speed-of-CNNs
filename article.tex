@@ -34,7 +34,7 @@
 количества и типов транспортных средств. В работе реализован подсчёт легковых автомобилей, автобусов, мотоциклов и грузовиков по 
 видеозаписям с камер. Собран набор из 1202 изображений, для обучения также использованы открытые данные Roboflow и BDD100K.
 Сравниваются шесть моделей YOLO до и после дополнительного обучения. На зимнем дневном тесте mAP50 модели YOLOv10n выросла 
-с 59,75 до 98,32\%, тогда как на зимнем ночном тесте mAP50 снизилась у всех моделей. Полученные результаты рассматриваются с 
+с 59,75 до 98,32\%, тогда как на зимнем ночном тесте mAP50 снизилась у трёх моделей. Полученные результаты рассматриваются с
 точки зрения практического применения вычислительно эффективных детекторов в системах дорожного мониторинга на периферийных 
 одноплатных компьютерах, позволяющих выполнять инференс непосредственно на месте наблюдения и передавать преимущественно 
 статистические данные. На пяти видеозаписях проверен подсчёт пересечений контрольной линии. 
@@ -163,8 +163,8 @@ YOLO (номер класса, нормированные координаты �
 
 На рис.~\ref{fig:training} показаны реальные значения mAP50--95 на валидационной выборке по эпохам для трёх моделей n. 
 На первом этапе метрики постепенно возрастают; на зимней ночной валидации изменения значительно резче. 
-Например, у YOLO11n на зимнем ночном этапе наибольшая mAP50--95 (69,09\%) наблюдается уже на первой эпохе, затем метрика снижается, 
-а обучение заканчивается на 16-й эпохе.
+Например, у YOLO11n на зимнем ночном этапе наибольшая mAP50--95 (78,17\%) наблюдается уже на 16-й эпохе, затем метрика снижается,
+а обучение заканчивается на 31-й эпохе.
 \begin{figure*}[t]\centering
 \includegraphics[width=0.94\textwidth]{figures/training_curves.pdf}
 \caption{Динамика mAP50--95 на валидационных выборках при обучении трёх моделей n}\label{fig:training}
@@ -192,7 +192,7 @@ P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},
 YOLO11m уступила остальным моделям по обеим метрикам.
 \input{tables/winter_day.tex}
 
-На зимних ночных кадрах после дообучения наибольшая mAP50 у YOLO11n (92,99\%), а mAP50--95 --- у YOLOv8m (84,95\%).
+На зимних ночных кадрах после дообучения наибольшая mAP50 у YOLOv8m (61,75\%), а mAP50--95 --- у YOLOv8m (51,40\%).
 \input{tables/winter_night.tex}
 
 На летней дневной тестовой выборке результаты близки: YOLO11m показала наибольшие mAP50 и mAP50--95 (93,90 и 76,11\%).
@@ -204,8 +204,8 @@ YOLO11m уступила остальным моделям по обеим ме�
 \subsubsection{Влияние дополнительного обучения}
 Сравнение до и после дополнительного обучения на одинаковом зимнем тесте представлено в табл.~\ref{tab:before_after}. 
 Днём mAP50 выросла у всех шести моделей. Наибольший прирост у YOLOv8n (51,39 п.~п.), 
-а YOLO11n ещё до адаптации показала 96,29\%. На ночных данных mAP50 снизилась у всех шести моделей; наибольший 
-спад у YOLOv10n (24,35 п.~п.).
+а YOLO11n ещё до адаптации показала 96,29\%. На ночных данных mAP50 снизилась у трёх из шести моделей; наибольший
+спад у YOLOv10m (12,12 п.~п.).
 \input{tables/winter_before_after.tex}
 
 \subsection{Подсчёт транспорта по видео}
@@ -239,7 +239,7 @@ IN и OUT обозначают два направления относител�
 На видео 1--3 диапазон результатов составил 32--44, 26--44 и 11--15 пересечений. 
 На зимнем дневном видео YOLOv8n до адаптации зарегистрировала 119 пересечений (43 IN и 76 OUT), после дневного обучения --- 
 230 (153 IN и 77 OUT). Основную часть потока составили легковые автомобили.
-На видео 5 модели зарегистрировали от 0 до 22 пересечений;
+На видео 5 модели зарегистрировали от 24 до 26 пересечений;
 без ручного эталона эти результаты не позволяют оценить точность подсчёта.
 \subsubsection{Оценка качества подсчёта}
 Для проверки результата необходимо вручную отметить пересечения той же линии на всей записи по классам и направлениям. 
@@ -251,13 +251,13 @@ E_{c,d}=|N_{c,d}-N^*_{c,d}|.
 \begin{equation}
 \varepsilon=\frac{|\sum_{c,d}N_{c,d}-N^*|}{N^*}\cdot100\%.
 \end{equation}
-В качестве дополнительной описательной характеристики рассчитан разброс $\Delta N=\max_m N_m-\min_m N_m$, где $N_m$ --- общее 
-число пересечений для модели $m$. Для видео 1--3 он равен 12, 18 и 4; для видео 4 до и после дневного
-дообучения --- 46 и 54, для видео 5 до и после ночного дообучения --- 6 и 22 соответственно.
+В качестве дополнительной описательной характеристики рассчитан разброс $\Delta N=\max_j N_j-\min_j N_j$, где $N_j$ --- общее
+число пересечений для модели $j$. Для видео 1--3 он равен 12, 18 и 4; для видео 4 до и после дневного
+дообучения --- 46 и 54, для видео 5 до и после ночного дообучения --- 6 и 2 соответственно.
 \subsection{Выбор модели для мониторинга}
 На рис.~\ref{fig:adaptation} показано изменение более строгой метрики mAP50--95. 
 На дневном тесте прирост достигает 45,18 п.~п. у YOLOv8n; на ночном у пяти моделей наблюдается снижение, 
-а у YOLO11m --- рост на 4,59 п.~п.
+а у YOLO11m --- рост на 6,89 п.~п.
 \begin{figure}[H]\centering
 \includegraphics[width=\columnwidth]{figures/winter_adaptation.pdf}
 \caption{Изменение mAP50--95 при дополнительном обучении на зимних данных}\label{fig:adaptation}
@@ -302,8 +302,8 @@ YOLOv10m (45,98 кадр/с, 87,89\%). При требовании скорос�
 \includegraphics[width=\columnwidth]{figures/speed_quality_winter_night.pdf}
 \caption{Качество и скорость после зимнего ночного обучения}\label{fig:trade_winter_night}
 \end{figure}
-После зимнего ночного обучения наибольшую mAP50--95 показала YOLOv8m (84,95\%) при скорости обработки 36,77 кадр/с.
-Наибольшую скорость показала YOLOv10n --- 40,81 кадр/с. Все модели обеспечили скорость обработки выше частоты кадров исходной видеозаписи.
+После зимнего ночного обучения наибольшую mAP50--95 показала YOLOv8m (51,40\%) при скорости обработки 37,55 кадр/с.
+Наибольшую скорость показала YOLOv8n --- 43,83 кадр/с. Все модели обеспечили скорость обработки выше частоты кадров исходной видеозаписи.
 
 \FloatBarrier
 \section{Заключение}
@@ -314,7 +314,7 @@ YOLOv10m (45,98 кадр/с, 87,89\%). При требовании скорос�
 Сравнение на одинаковых зимних тестах показало, что дополнительное обучение улучшило дневные результаты, но ухудшило ночные по mAP50. 
 Например, у YOLOv8n качество на летнем дневном тесте составило 91,43\% по mAP50, а на зимнем дневном тесте до адаптации снизилось до 
 46,37\%; после адаптации достигнуто 97,76\%. YOLO11n ещё до адаптации показала на зимнем дневном тесте 96,29\%. 
-Снижение ночных показателей у всех моделей указывает на ограниченную целесообразность включения ночных кадров в обучающую выборку 
+Снижение ночных показателей у пяти из шести моделей указывает на ограниченную целесообразность включения ночных кадров в обучающую выборку
 для систем дневного мониторинга; для ночного контроля предпочтительнее специализированные камеры ночного видения или организация дополнительного освещения.
 
 Диаграммы качества и быстродействия позволяют подобрать детектор под требования системы мониторинга. 
@@ -325,28 +325,50 @@ YOLOv10m (45,98 кадр/с, 87,89\%). При требовании скорос�
 \FloatBarrier
 \renewcommand{\refname}{ЛИТЕРАТУРА}
 \begin{thebibliography}{22}
-\raggedright
 \bibitem{gost} ГОСТ 32965-2014. Дороги автомобильные общего пользования. Методы учета интенсивности движения транспортного потока. --- Введ. 08.09.2016. --- URL: \url{https://protect.gost.ru/gost/details/f65ebdf9-5e12-426d-b58e-63769511c511} (дата обращения: 19.12.2026).
 \bibitem{traffic_guide} Traffic Monitoring Guide. Chapter 1. Traffic Monitoring Program Introduction / Federal Highway Administration. --- 2022. --- URL: \url{https://www.fhwa.dot.gov/policyinformation/tmguide/tmg_2022/traffic-monitoring-program.cfm} (дата обращения: 19.12.2026).
 \bibitem{detector_handbook} Traffic Detector Handbook. Third Edition. Vol.~I / Federal Highway Administration. --- 2006. --- FHWA-HRT-06-108. --- URL: \url{https://www.fhwa.dot.gov/publications/research/operations/ITS/06108/01.cfm} (дата обращения: 19.12.2026).
-\bibitem{leonov} Леонов, И.~Ю. Классификация транспортных средств компьютерным зрением / И.~Ю.~Леонов // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технологического семинара кафедры «Инженерной кибернетики», Москва, 30 декабря 2023 года. Вып. 1 / под ред. А.~Р.~Ефимова. --- Москва : Национальный исследовательский технологический университет «МИСИС», 2023. --- С. 46--52. --- EDN JSRESQ. --- URL: \url{https://misis.ru/files/-/1a3a57deb59c39284cba56d0b54bb308/kik_2023.pdf#page=48} (дата обращения: 19.12.2026).
-\bibitem{fomin_omerov} Фомин, И.~Д. Исследование возможности детектирования и классификации видов транспорта / И.~Д.~Фомин, М.~А.~Омеров // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технологического семинара кафедры «Инженерной кибернетики», Москва, 26--27 декабря 2024 года. Вып. 3 / под ред. А.~Р.~Ефимова. --- Москва : Национальный исследовательский технологический университет «МИСИС», 2025. --- С. 127--132. --- URL: \url{https://misis.ru/files/-/7030ef7ab572d5227e50a55006446a76/kik_2024_2.pdf#page=129} (дата обращения: 19.12.2026).
-\bibitem{korotkikh_ustichenko} Коротких, И.~А. Сравнение современных нейросетевых подходов на базе SOTA для задачи детекции объектов дорожной инфраструктуры и транспорта / И.~А.~Коротких, С.~А.~Устиченко // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технологического семинара кафедры «Инженерной кибернетики», Москва, 30 мая 2025 года. Вып. 4 / под ред. А.~Р.~Ефимова. --- Москва : Национальный исследовательский технологический университет «МИСИС», 2025. --- С. 70--82. --- URL: \url{https://misis.ru/files/-/97ac0ca5f5966e7f7da4a99f1b3bd35b/kik_2025_1.pdf#page=71} (дата обращения: 19.12.2026).
-\bibitem{tsykanov} Цыканов, А.~Э. Применение методов Knowledge Distillation к моделям YOLOv11 для задачи детекции автомобилей / А.~Э.~Цыканов // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях : сборник статей научно-технологического семинара кафедры «Инженерной кибернетики», Москва, 26 декабря 2025 года. Вып. 5 / под ред. А.~Р.~Ефимова. --- Москва : Национальный исследовательский технологический университет «МИСИС», 2026. --- С. 117--122. --- URL: \url{https://misis.ru/files/-/41f69c37b68def41ea566922c56b898e/kik_2025_2.pdf#page=118} (дата обращения: 19.12.2026).
-\bibitem{folenta} Determining Vehicle Turn Counts at Multiple Intersections by Separated Vehicle Classes Using CNNs / J.~Folenta, J.~Spanhel, V.~Bartl, A.~Herout // 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW). --- 2020. --- P.~2544--2549. --- DOI: \href{https://doi.org/10.1109/CVPRW50498.2020.00306}{10.1109/CVPRW50498.2020.00306}.
-\bibitem{lu} Robust and Online Vehicle Counting at Crowded Intersections / J.~Lu, M.~Xia, X.~Gao [et al.] // 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW). --- 2021. --- DOI: \href{https://doi.org/10.1109/CVPRW53098.2021.00451}{10.1109/CVPRW53098.2021.00451}.
-\bibitem{own_dataset} Sofpl. Street car traffic : набор изображений транспортных средств // Hugging Face Datasets : [сайт]. --- URL: \url{https://huggingface.co/datasets/Sofpl/Street_car_traffic} (дата обращения: 16.12.2026).
-\bibitem{roboflow} Training. Vehicle detection. Version 1: First Merge : набор данных для обнаружения объектов // Roboflow Universe : [сайт]. --- URL: \url{https://universe.roboflow.com/training-9rbuf/vehicle-detection-tqbaf/dataset/1} (дата обращения: 17.12.2026).
-\bibitem{bdd} BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning / F.~Yu, H.~Chen, X.~Wang [et al.] // 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). --- IEEE, 2020. --- P. 2633--2642. --- DOI: \href{https://doi.org/10.1109/CVPR42600.2020.00271}{10.1109/CVPR42600.2020.00271}.
+\bibitem{leonov} Леонов, И.~Ю. Классификация транспортных средств компьютерным зрением / И.~Ю.~Леонов //
+Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях :
+СБОРНИК СТАТЕЙ НАУЧНО-ТЕХНОЛОГИЧЕСКОГО СЕМИНАРА КАФЕДРЫ «ИНЖЕНЕРНОЙ КИБЕРНЕТИКИ», Москва, 30 декабря 2023 года. Вып. 1 / под ред. А.~Р.~Ефимова.
+ --- Москва : Национальный исследовательский технологический университет «МИСИС», 2023. --- С. 46--52. --- EDN JSRESQ.
+\bibitem{fomin_omerov} Фомин, И.~Д. Исследование возможности детектирования и классификации видов транспорта /
+И.~Д.~Фомин, М.~А.~Омеров // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях :
+СБОРНИК СТАТЕЙ НАУЧНО-ТЕХНОЛОГИЧЕСКОГО СЕМИНАРА КАФЕДРЫ «ИНЖЕНЕРНОЙ КИБЕРНЕТИКИ», Москва, 26--27 декабря 2024 года. Вып. 3 / под ред. А.~Р.~Ефимова.
+ --- Москва : Национальный исследовательский технологический университет «МИСИС», 2024. --- С. 127--132. --- EDN LYQYUD.
+\bibitem{korotkikh_ustichenko} Коротких, И.~А. Сравнение современных нейросетевых подходов на базе SOTA для задачи детекции объектов дорожной инфраструктуры и транспорта
+/ И.~А.~Коротких, С.~А.~Устиченко // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях :
+СБОРНИК СТАТЕЙ НАУЧНО-ТЕХНОЛОГИЧЕСКОГО СЕМИНАРА КАФЕДРЫ «ИНЖЕНЕРНОЙ КИБЕРНЕТИКИ», Москва, 30 мая 2025 года. Вып. 4 / под ред. А.~Р.~Ефимова.
+ --- Москва : Национальный исследовательский технологический университет «МИСИС», 2025. --- С. 70--82. --- EDN VKHARD.
+\bibitem{tsykanov} Цыканов, А.~Э. Применение методов Knowledge Distillation к моделям YOLOv11 для задачи детекции автомобилей /
+А.~Э.~Цыканов // Искусственный интеллект в промышленных, коммерческих, медицинских и финансовых приложениях :
+СБОРНИК СТАТЕЙ НАУЧНО-ТЕХНОЛОГИЧЕСКОГО СЕМИНАРА КАФЕДРЫ «ИНЖЕНЕРНОЙ КИБЕРНЕТИКИ», Москва, 26 декабря 2025 года. Вып. 5 /
+под ред. А.~Р.~Ефимова. --- Москва : Национальный исследовательский технологический университет «МИСИС», 2026. --- С. 117--122. --- EDN LLUGSZ.
+\bibitem{folenta} Determining Vehicle Turn Counts at Multiple Intersections by Separated Vehicle Classes Using CNNs /
+ J.~Folenta, J.~Spanhel, V.~Bartl, A.~Herout // 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW).
+  --- 2020. --- P.~2544--2549. --- DOI: \href{https://doi.org/10.1109/CVPRW50498.2020.00306}{10.1109/CVPRW50498.2020.00306}.
+\bibitem{lu} Robust and Online Vehicle Counting at Crowded Intersections / J.~Lu, M.~Xia, X.~Gao [et al.] //
+ 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW). --- 2021. --- DOI:
+  \href{https://doi.org/10.1109/CVPRW53098.2021.00451}{10.1109/CVPRW53098.2021.00451}.
+\bibitem{own_dataset} Sofpl. Street car traffic : набор изображений транспортных средств // Hugging Face Datasets : [сайт]. ---
+URL: \url{https://huggingface.co/datasets/Sofpl/Street_car_traffic} (дата обращения: 16.12.2026).
+\bibitem{roboflow} Training. Vehicle detection. Version 1: First Merge : набор данных для обнаружения объектов //
+Roboflow Universe : [сайт]. --- URL: \url{https://universe.roboflow.com/training-9rbuf/vehicle-detection-tqbaf/dataset/1} (дата обращения: 17.12.2026).
+\bibitem{bdd} BDD100K: A Diverse Driving Dataset for Heterogeneous Multitask Learning / F.~Yu, H.~Chen, X.~Wang [et al.] //
+2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). --- IEEE, 2020. --- P. 2633--2642. --- DOI: \href{https://doi.org/10.1109/CVPR42600.2020.00271}{10.1109/CVPR42600.2020.00271}.
 \bibitem{bdddata} BDD100K: Data Download // BDD100K Documentation : [сайт]. --- URL: \url{https://dl.cv.ethz.ch/bdd100k/data/} (дата обращения: 16.12.2026).
 \bibitem{bddformat} BDD100K. Label format : документация набора данных. --- URL: \url{https://github.com/bdd100k/bdd100k/blob/master/doc/source/format.rst} (дата обращения: 19.12.2026).
-\bibitem{project_repo} SofGolovko. Сравнение точности и скорости CNN-моделей : репозиторий проекта // GitHub : [сайт]. --- URL: \url{https://github.com/SofGolovko/SofGolovko-Article-Comparative-analysis-of-the-accuracy-and-speed-of-CNNs-} (дата обращения: 19.12.2026).
-\bibitem{redmon} You Only Look Once: Unified, Real-Time Object Detection / J.~Redmon, S.~Divvala, R.~Girshick, A.~Farhadi // 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). --- Las Vegas, NV, USA : IEEE, 2016. --- P. 779--788. --- DOI: \href{https://doi.org/10.1109/CVPR.2016.91}{10.1109/CVPR.2016.91}.
+\bibitem{project_repo} SofGolovko. Сравнение точности и скорости CNN-моделей : репозиторий проекта // GitHub : [сайт]. --- URL:
+ \url{https://github.com/SofGolovko/SofGolovko-Article-Comparative-analysis-of-the-accuracy-and-speed-of-CNNs-} (дата обращения: 19.12.2026).
+\bibitem{redmon} You Only Look Once: Unified, Real-Time Object Detection / J.~Redmon, S.~Divvala, R.~Girshick, A.~Farhadi //
+2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR). --- Las Vegas, NV, USA : IEEE, 2016. --- P. 779--788. --- DOI: \href{https://doi.org/10.1109/CVPR.2016.91}{10.1109/CVPR.2016.91}.
 \bibitem{v8} Ultralytics YOLOv8 // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/models/yolov8/} (дата обращения: 16.12.2026).
 \bibitem{v11} Ultralytics YOLO11 // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/models/yolo11/} (дата обращения: 16.12.2026).
 \bibitem{arch} YOLO Architecture Explained // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/guides/yolo-architecture/} (дата обращения: 16.12.2026).
-\bibitem{v10} YOLOv10: Real-Time End-to-End Object Detection / A.~Wang, H.~Chen, L.~Liu [et al.] // Advances in Neural Information Processing Systems. --- 2024. --- Vol. 37. --- P. 107984--108011. --- DOI: \href{https://doi.org/10.52202/079017-3429}{10.52202/079017-3429}.
-\bibitem{coco} Microsoft COCO: Common Objects in Context / T.-Y.~Lin, M.~Maire, S.~Belongie [et al.] // Computer Vision -- ECCV 2014 : proceedings / ed. by D.~Fleet [et al.]. --- Cham : Springer, 2014. --- Pt. V (Lecture Notes in Computer Science ; vol. 8693). --- P. 740--755. --- DOI: \href{https://doi.org/10.1007/978-3-319-10602-1_48}{10.1007/978-3-319-10602-1\_48}.
+\bibitem{v10} YOLOv10: Real-Time End-to-End Object Detection / A.~Wang, H.~Chen, L.~Liu [et al.]
+// Advances in Neural Information Processing Systems. --- 2024. --- Vol. 37. --- P. 107984--108011. --- DOI: \href{https://doi.org/10.52202/079017-3429}{10.52202/079017-3429}.
+\bibitem{coco} Microsoft COCO: Common Objects in Context / T.-Y.~Lin, M.~Maire, S.~Belongie [et al.]
+// Computer Vision -- ECCV 2014 : proceedings / ed. by D.~Fleet [et al.]. --- Cham : Springer, 2014. --- Pt. V (Lecture Notes in Computer Science ; vol. 8693). --- P. 740--755. --- DOI: \href{https://doi.org/10.1007/978-3-319-10602-1_48}{10.1007/978-3-319-10602-1\_48}.
 \bibitem{counter} ObjectCounter API Reference // Ultralytics Docs : [сайт]. --- URL: \url{https://docs.ultralytics.com/reference/solutions/object_counter/} (дата обращения: 19.12.2026).
 \end{thebibliography}
 \end{document}
