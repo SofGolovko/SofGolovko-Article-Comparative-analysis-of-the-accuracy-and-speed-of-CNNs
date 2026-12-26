@@ -1,16 +1,18 @@
 \begin{table*}[t]
 \caption{Число зарегистрированных пересечений}\label{tab:counts}
 \centering\small\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}lrrrrrrr@{}}\toprule
- & \multicolumn{3}{c}{Видео 1--3} & \multicolumn{2}{c}{Видео 4 (зимний день)} & \multicolumn{2}{c}{Видео 5 (зимняя ночь)}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
-Модель & 1 & 2 & 3 & До & После & До & После\\\midrule
-YOLO11n & 38 & 38 & 11 & 118 & 197 & 2 & 24\\
-YOLOv8n & 42 & 44 & 14 & 119 & 230 & 6 & 25\\
-YOLOv10n & 33 & 28 & 15 & 108 & 206 & 4 & 25\\
-YOLO11m & 39 & 34 & 14 & 88 & 177 & 0 & 26\\
-YOLOv8m & 44 & 29 & 14 & 101 & 195 & 0 & 24\\
-YOLOv10m & 32 & 26 & 12 & 134 & 231 & 2 & 24\\
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Видео~1} & \multicolumn{2}{c}{Видео~2} & \multicolumn{2}{c}{Видео~3} & \multicolumn{2}{c}{Видео~4}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Модель & До & После & До & После & До & После & До & После\\\midrule
+YOLO11n & 21 & 38 & 21 & 11 & 84 & 71 & 14 & 9\\
+YOLOv8n & 29 & 44 & 22 & 14 & 93 & 87 & 10 & 5\\
+YOLOv10n & 13 & 28 & 22 & 15 & 82 & 82 & 10 & 6\\
+YOLO11m & 18 & 34 & 27 & 14 & 87 & 50 & 24 & 10\\
+YOLOv8m & 29 & 29 & 27 & 14 & 86 & 56 & 24 & 8\\
+YOLOv10m & 18 & 26 & 26 & 12 & 87 & 76 & 24 & 12\\
+\midrule
+Ручной эталон & \multicolumn{2}{c}{40} & \multicolumn{2}{c}{20} & \multicolumn{2}{c}{86} & \multicolumn{2}{c}{25}\\
 \bottomrule
 \end{tabular}
 \end{table*}
